@@ -43,7 +43,9 @@
             <div class="avatar-container animate-fade-in-down">
                 <div class="avatar-glow"></div>
                 <div class="avatar">
-                    <span class="avatar-text">POTC</span>
+                    <!-- Dynamic avatar: Shows POTC.png if present, otherwise falls back to POTC text -->
+                    <img src="POTC.png" alt="POTC Logo" class="avatar-img" style="display: none;" onload="this.style.display='block'; document.getElementById('avatar-fallback').style.display='none';">
+                    <span id="avatar-fallback" class="avatar-text">POTC</span>
                 </div>
             </div>
             
@@ -57,7 +59,7 @@
         <main class="links-container">
             <!-- Discord Link Card -->
             <div class="link-card animate-slide-up" style="--animation-order: 1;" id="card-discord">
-                <a href="#" class="card-anchor" target="_blank" rel="noopener noreferrer">
+                <a href="https://discord.gg/BZCwW5WMxf" class="card-anchor" target="_blank" rel="noopener noreferrer">
                     <div class="card-glow" style="--glow-color: var(--discord-color);"></div>
                     <div class="card-content">
                         <div class="icon-wrapper" style="--icon-color: var(--discord-color);">
@@ -72,7 +74,7 @@
                         </div>
                     </div>
                 </a>
-                <button class="copy-btn" aria-label="Copy Discord server link" data-link="https://discord.gg/placeholder">
+                <button class="copy-btn" aria-label="Copy Discord server link" data-link="https://discord.gg/BZCwW5WMxf">
                     <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -82,7 +84,7 @@
 
             <!-- YouTube Link Card -->
             <div class="link-card animate-slide-up" style="--animation-order: 2;" id="card-youtube">
-                <a href="#" class="card-anchor" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.youtube.com/@PartofTheCreator" class="card-anchor" target="_blank" rel="noopener noreferrer">
                     <div class="card-glow" style="--glow-color: var(--youtube-color);"></div>
                     <div class="card-content">
                         <div class="icon-wrapper" style="--icon-color: var(--youtube-color);">
@@ -97,7 +99,7 @@
                         </div>
                     </div>
                 </a>
-                <button class="copy-btn" aria-label="Copy YouTube channel link" data-link="https://youtube.com/c/placeholder">
+                <button class="copy-btn" aria-label="Copy YouTube channel link" data-link="https://www.youtube.com/@PartofTheCreator">
                     <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -107,7 +109,7 @@
 
             <!-- Twitter Link Card -->
             <div class="link-card animate-slide-up" style="--animation-order: 3;" id="card-twitter">
-                <a href="#" class="card-anchor" target="_blank" rel="noopener noreferrer">
+                <a href="https://x.com/potcnexus" class="card-anchor" target="_blank" rel="noopener noreferrer">
                     <div class="card-glow" style="--glow-color: var(--twitter-color);"></div>
                     <div class="card-content">
                         <div class="icon-wrapper" style="--icon-color: var(--twitter-color);">
@@ -122,7 +124,7 @@
                         </div>
                     </div>
                 </a>
-                <button class="copy-btn" aria-label="Copy Twitter link" data-link="https://twitter.com/placeholder">
+                <button class="copy-btn" aria-label="Copy Twitter link" data-link="https://x.com/potcnexus">
                     <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -132,7 +134,7 @@
 
             <!-- TikTok Link Card -->
             <div class="link-card animate-slide-up" style="--animation-order: 4;" id="card-tiktok">
-                <a href="#" class="card-anchor" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.tiktok.com/@partofthecreator" class="card-anchor" target="_blank" rel="noopener noreferrer">
                     <div class="card-glow" style="--glow-color: var(--tiktok-color-cyan);"></div>
                     <div class="card-content">
                         <div class="icon-wrapper" style="--icon-color: var(--tiktok-color-magenta);">
@@ -147,7 +149,7 @@
                         </div>
                     </div>
                 </a>
-                <button class="copy-btn" aria-label="Copy TikTok link" data-link="https://tiktok.com/@placeholder">
+                <button class="copy-btn" aria-label="Copy TikTok link" data-link="https://www.tiktok.com/@partofthecreator">
                     <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -157,7 +159,7 @@
 
             <!-- Instagram Link Card -->
             <div class="link-card animate-slide-up" style="--animation-order: 5;" id="card-instagram">
-                <a href="#" class="card-anchor" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.instagram.com/partofthecreator/" class="card-anchor" target="_blank" rel="noopener noreferrer">
                     <div class="card-glow" style="--glow-color: var(--instagram-color);"></div>
                     <div class="card-content">
                         <div class="icon-wrapper" style="--icon-color: var(--instagram-color);">
@@ -172,7 +174,7 @@
                         </div>
                     </div>
                 </a>
-                <button class="copy-btn" aria-label="Copy Instagram link" data-link="https://instagram.com/placeholder">
+                <button class="copy-btn" aria-label="Copy Instagram link" data-link="https://www.instagram.com/partofthecreator/">
                     <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -184,7 +186,6 @@
         <!-- Footer Section -->
         <footer class="footer animate-fade-in">
             <p>&copy; 2026 Part of the Creator (POTC). All rights reserved.</p>
-            <p class="disclaimer">This is the official list of POTC-authenticated portals.</p>
         </footer>
     </div>
 
