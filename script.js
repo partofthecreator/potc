@@ -1,262 +1,399 @@
 /**
- * POTC - Official Links Hub Interactive Features
+ * SCRIPT.JS - Part of the Creator (POTC) Engine
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    initParticles();
-    initTiltEffect();
-    initCopyButtons();
+    if (typeof POTC_CONFIG === 'undefined') {
+        console.error("POTC_CONFIG is missing!");
+        return;
+    }
+
+    // 1. Hero
+    initHeroSection();
+    
+    // 2. Typewriter Effect
+    initTypewriter();
+
+    // 3. Polaroid Carousel (5 platforms)
+    initPolaroidCarousel();
+
+    // 4. YouTube Cinema Player (Smart Dual Engine: Native Embed on Web, Poster Fallback on Local Disk)
+    initYouTubeCinema();
+
+    // 5. Media Grid & Countdown Timer
+    initMediaGridAndCountdown();
+
+    // 6. Live Statistics Counter
+    initAutomaticRealStats();
+
+    // 7. Scroll Reveal & Utilities
+    initScrollEffects();
 });
 
 /* ==========================================================================
-   1. Interactive Particles Canvas Background
+   1. HERO INITIALIZATION
    ========================================================================== */
-function initParticles() {
-    const canvas = document.getElementById('particles-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-    
-    // Track mouse position
-    const mouse = {
-        x: null,
-        y: null,
-        radius: 120 // Radius of interaction
-    };
-    
-    window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-    });
-    
-    window.addEventListener('mouseleave', () => {
-        mouse.x = null;
-        mouse.y = null;
-    });
-    
-    // Re-adjust on resize
-    window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-        createParticles();
-    });
-    
-    // Particle Class
-    class Particle {
-        constructor(x, y) {
-            this.x = x;
-            this.y = y;
-            this.size = Math.random() * 1.5 + 0.5; // Small stars
-            this.baseX = x;
-            this.baseY = y;
-            this.density = (Math.random() * 15) + 5;
-            
-            // Random direction vectors
-            this.vx = (Math.random() - 0.5) * 0.4;
-            this.vy = (Math.random() - 0.5) * 0.4;
-        }
-        
-        draw() {
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.closePath();
-            ctx.fill();
-        }
-        
-        update() {
-            // Drift organically
-            this.x += this.vx;
-            this.y += this.vy;
-            
-            // Bounce off edges
-            if (this.x < 0 || this.x > width) this.vx = -this.vx;
-            if (this.y < 0 || this.y > height) this.vy = -this.vy;
-            
-            // Mouse Interaction (Push/Pull)
-            if (mouse.x != null && mouse.y != null) {
-                let dx = mouse.x - this.x;
-                let dy = mouse.y - this.y;
-                let distance = Math.sqrt(dx * dx + dy * dy);
-                
-                if (distance < mouse.radius) {
-                    // Pull particles gently towards cursor
-                    const force = (mouse.radius - distance) / mouse.radius;
-                    const directionX = (dx / distance) * force * 0.6;
-                    const directionY = (dy / distance) * force * 0.6;
-                    
-                    this.x += directionX;
-                    this.y += directionY;
-                }
-            }
-        }
+function initHeroSection() {
+    const tagline = document.getElementById('hero-tagline');
+    if (tagline && POTC_CONFIG.creator.tagline) {
+        tagline.textContent = POTC_CONFIG.creator.tagline;
     }
-    
-    let particlesArray = [];
-    const numberOfParticles = Math.min(Math.floor((width * height) / 14000), 80); // Cap particles for performance
-    
-    function createParticles() {
-        particlesArray = [];
-        for (let i = 0; i < numberOfParticles; i++) {
-            const x = Math.random() * width;
-            const y = Math.random() * height;
-            particlesArray.push(new Particle(x, y));
-        }
-    }
-    
-    // Connect particles with lines
-    function connect() {
-        let opacityValue = 1;
-        for (let a = 0; a < particlesArray.length; a++) {
-            for (let b = a; b < particlesArray.length; b++) {
-                let dx = particlesArray[a].x - particlesArray[b].x;
-                let dy = particlesArray[a].y - particlesArray[b].y;
-                let distance = Math.sqrt(dx * dx + dy * dy);
-                
-                if (distance < 110) {
-                    opacityValue = 1 - (distance / 110);
-                    ctx.strokeStyle = `rgba(127, 0, 255, ${opacityValue * 0.12})`; // Cyber purple link lines
-                    ctx.lineWidth = 0.8;
-                    ctx.beginPath();
-                    ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
-                    ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
-                    ctx.stroke();
-                }
-            }
-        }
-    }
-    
-    // Animation Loop
-    function animate() {
-        ctx.clearRect(0, 0, width, height);
-        
-        for (let i = 0; i < particlesArray.length; i++) {
-            particlesArray[i].update();
-            particlesArray[i].draw();
-        }
-        
-        connect();
-        requestAnimationFrame(animate);
-    }
-    
-    createParticles();
-    animate();
 }
 
 /* ==========================================================================
-   2. Interactive 3D Tilt Effect for Cards
+   2. TYPEWRITER EFFECT
    ========================================================================== */
-function initTiltEffect() {
-    const cards = document.querySelectorAll('.link-card');
-    
-    // Disable tilt on small touchscreen devices to prevent lag and weird scroll behavior
-    if (window.matchMedia('(max-width: 768px)').matches) return;
-    
-    cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            
-            // Mouse position relative to card boundaries
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            // Normalize values (-0.5 to 0.5)
-            const xc = x / rect.width - 0.5;
-            const yc = y / rect.height - 0.5;
-            
-            // Calculate tilt angle (max 6 degrees tilt)
-            const tiltX = -yc * 12;
-            const tiltY = xc * 12;
-            
-            // Apply 3D transform style
-            card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.02)`;
-            
-            // Shift target visual elements inside card for deep parallax feel
-            const icon = card.querySelector('.icon-wrapper');
-            if (icon) {
-                icon.style.transform = `translateZ(30px) rotate(${tiltY * 1.5}deg)`;
-            }
-        });
+function initTypewriter() {
+    const typewriterElement = document.getElementById('typewriter-text');
+    if (!typewriterElement) return;
+
+    const texts = POTC_CONFIG.creator.typewriterTexts || ["Creation • Analysis • Community"];
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typingSpeed = 70;
+
+    function type() {
+        const currentText = texts[textIndex];
         
-        card.addEventListener('mouseleave', () => {
-            // Restore default
-            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
-            
-            const icon = card.querySelector('.icon-wrapper');
-            if (icon) {
-                icon.style.transform = 'translateZ(0) rotate(0)';
-            }
-        });
-    });
+        if (isDeleting) {
+            typewriterElement.textContent = currentText.substring(0, charIndex - 1);
+            charIndex--;
+            typingSpeed = 35;
+        } else {
+            typewriterElement.textContent = currentText.substring(0, charIndex + 1);
+            charIndex++;
+            typingSpeed = 70;
+        }
+
+        if (!isDeleting && charIndex === currentText.length) {
+            typingSpeed = 2400;
+            isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            textIndex = (textIndex + 1) % texts.length;
+            typingSpeed = 400;
+        }
+
+        setTimeout(type, typingSpeed);
+    }
+
+    type();
 }
 
 /* ==========================================================================
-   3. Copy Link Action & Toast Notification
+   3. POLAROID CAROUSEL ENGINE (5 PLATFORMS)
    ========================================================================== */
-function initCopyButtons() {
-    const copyBtns = document.querySelectorAll('.copy-btn');
-    const toast = document.getElementById('toast');
-    let toastTimeout;
-    
-    copyBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            // Stop anchor click from navigating to placeholder href
-            e.preventDefault();
-            e.stopPropagation();
-            
-            const linkText = btn.getAttribute('data-link');
-            if (!linkText) return;
-            
-            // Clipboard API
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(linkText)
-                    .then(() => showToast())
-                    .catch(err => {
-                        console.error('Failed to copy text: ', err);
-                        fallbackCopy(linkText);
-                    });
-            } else {
-                fallbackCopy(linkText);
+function initPolaroidCarousel() {
+    const polaroids = POTC_CONFIG.polaroids;
+    if (!polaroids || polaroids.length === 0) return;
+
+    let currentIndex = 0;
+    let autoPlayTimer = null;
+
+    const badge = document.getElementById('polaroid-badge');
+    const image = document.getElementById('polaroid-image');
+    const title = document.getElementById('polaroid-title');
+    const desc = document.getElementById('polaroid-desc');
+    const link = document.getElementById('polaroid-link');
+    const btnText = document.getElementById('polaroid-btn-text');
+    const dotsContainer = document.getElementById('polaroid-dots');
+    const prevBtn = document.getElementById('polaroid-prev');
+    const nextBtn = document.getElementById('polaroid-next');
+    const polaroidCard = document.getElementById('polaroid-card');
+
+    if (dotsContainer) {
+        dotsContainer.innerHTML = '';
+        polaroids.forEach((_, idx) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (idx === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(idx));
+            dotsContainer.appendChild(dot);
+        });
+    }
+
+    function updateSlide(index) {
+        currentIndex = index;
+        const item = polaroids[currentIndex];
+
+        if (polaroidCard) {
+            polaroidCard.style.opacity = '0';
+            polaroidCard.style.transform = 'translateY(8px) scale(0.98)';
+        }
+
+        setTimeout(() => {
+            if (badge) badge.textContent = item.badge;
+            if (image) {
+                image.src = item.image;
+                image.alt = item.title;
+            }
+            if (title) title.textContent = item.title;
+            if (desc) desc.textContent = item.description;
+            if (link) link.href = item.link;
+            if (btnText) btnText.textContent = item.buttonText || "Learn More";
+
+            if (dotsContainer) {
+                const dots = dotsContainer.querySelectorAll('.dot');
+                dots.forEach((d, i) => {
+                    d.classList.toggle('active', i === currentIndex);
+                });
+            }
+
+            if (polaroidCard) {
+                polaroidCard.style.opacity = '1';
+                polaroidCard.style.transform = 'translateY(0) scale(1)';
+            }
+        }, 180);
+    }
+
+    function goToSlide(index) {
+        updateSlide(index);
+        resetAutoPlay();
+    }
+
+    function nextSlide() {
+        const nextIdx = (currentIndex + 1) % polaroids.length;
+        goToSlide(nextIdx);
+    }
+
+    function prevSlide() {
+        const prevIdx = (currentIndex - 1 + polaroids.length) % polaroids.length;
+        goToSlide(prevIdx);
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+    if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+
+    function startAutoPlay() {
+        autoPlayTimer = setInterval(nextSlide, 5000);
+    }
+
+    function resetAutoPlay() {
+        clearInterval(autoPlayTimer);
+        startAutoPlay();
+    }
+
+    if (polaroidCard) {
+        polaroidCard.addEventListener('mouseenter', () => clearInterval(autoPlayTimer));
+        polaroidCard.addEventListener('mouseleave', startAutoPlay);
+    }
+
+    updateSlide(0);
+    startAutoPlay();
+}
+
+/* ==========================================================================
+   4. YOUTUBE CINEMA PLAYER (DUAL ENGINE: EMBED ON HTTP/HTTPS, POSTER ON FILE://)
+   ========================================================================== */
+function initYouTubeCinema() {
+    const ytSection = POTC_CONFIG.youtubeSection;
+    if (!ytSection || !ytSection.latestVideo) return;
+
+    const container = document.getElementById('yt-player-container');
+    const titleEl = document.getElementById('yt-video-title');
+    const descEl = document.getElementById('yt-video-desc');
+
+    const video = ytSection.latestVideo;
+    if (titleEl) titleEl.textContent = video.title;
+    if (descEl) descEl.textContent = video.description;
+
+    if (!container) return;
+
+    // Check if running under local file:// protocol or hosted http(s)://
+    const isFileProtocol = window.location.protocol === 'file:';
+
+    if (isFileProtocol) {
+        // Render High-res Video Poster with Play Button (Zero Error 153 on local disk)
+        container.innerHTML = `
+            <a href="${video.url}" target="_blank" rel="noopener noreferrer" class="yt-poster-wrapper" title="Watch on YouTube">
+                <img src="https://img.youtube.com/vi/${video.id}/maxresdefault.jpg" alt="${video.title}" class="yt-poster-img">
+                <div class="yt-play-button">
+                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                </div>
+            </a>
+        `;
+    } else {
+        // Native YouTube iframe embed on production (GitHub Pages)
+        container.innerHTML = `
+            <iframe id="yt-iframe" src="${video.embedUrl}" title="${video.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        `;
+    }
+}
+
+/* ==========================================================================
+   5. MEDIA GRID & COUNTDOWN TIMER
+   ========================================================================== */
+function initMediaGridAndCountdown() {
+    const media = POTC_CONFIG.mediaGrid;
+    if (!media) return;
+
+    const tiktokContainer = document.querySelector('.tiktok-card .vertical-media-preview');
+    const igContainer = document.querySelector('.ig-card .vertical-media-preview');
+
+    if (tiktokContainer) {
+        tiktokContainer.innerHTML = `
+            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@partofthecreator" data-unique-id="partofthecreator" data-embed-type="creator" style="width:100%; margin:0;">
+                <section><a target="_blank" href="https://www.tiktok.com/@partofthecreator">@partofthecreator</a></section>
+            </blockquote>
+        `;
+        if (!document.getElementById('tiktok-embed-script')) {
+            const ttScript = document.createElement('script');
+            ttScript.id = 'tiktok-embed-script';
+            ttScript.src = 'https://www.tiktok.com/embed.js';
+            ttScript.async = true;
+            document.body.appendChild(ttScript);
+        }
+    }
+
+    if (igContainer) {
+        igContainer.innerHTML = `
+            <iframe src="${media.instagramReel?.embedUrl || 'https://www.instagram.com/partofthecreator/embed'}" class="social-embed-iframe" title="Instagram Embed" frameborder="0" allowfullscreen></iframe>
+        `;
+    }
+
+    if (media.nextVideoTeaser) {
+        const teaser = media.nextVideoTeaser;
+        const tTitle = document.getElementById('teaser-title');
+        const tDesc = document.getElementById('teaser-desc');
+        const tThumb = document.getElementById('teaser-thumb');
+        const tBadge = document.getElementById('teaser-badge');
+        const dtText = document.getElementById('release-datetime-text');
+
+        if (tTitle && teaser.title) tTitle.textContent = teaser.title;
+        if (tDesc && teaser.description) tDesc.textContent = teaser.description;
+        if (tThumb && teaser.thumbnail) tThumb.src = teaser.thumbnail;
+        if (tBadge && teaser.badge) tBadge.textContent = teaser.badge;
+        if (dtText && teaser.releaseText) dtText.textContent = teaser.releaseText;
+
+        if (teaser.launchDate) {
+            startCountdown(teaser.launchDate);
+        }
+    }
+}
+
+function startCountdown(targetDateStr) {
+    const daysEl = document.getElementById('cd-days');
+    const hoursEl = document.getElementById('cd-hours');
+    const minsEl = document.getElementById('cd-minutes');
+    const secsEl = document.getElementById('cd-seconds');
+
+    const targetDate = new Date(targetDateStr).getTime();
+
+    function update() {
+        const now = new Date().getTime();
+        const difference = targetDate - now;
+
+        if (difference <= 0) {
+            if (daysEl) daysEl.textContent = "00";
+            if (hoursEl) hoursEl.textContent = "00";
+            if (minsEl) minsEl.textContent = "00";
+            if (secsEl) secsEl.textContent = "00";
+            return;
+        }
+
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((difference % (1000 * 60)) / (1000 * 60));
+        const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+        if (daysEl) daysEl.textContent = days < 10 ? `0${days}` : days;
+        if (hoursEl) hoursEl.textContent = hours < 10 ? `0${hours}` : hours;
+        if (minsEl) minsEl.textContent = minutes < 10 ? `0${minutes}` : minutes;
+        if (secsEl) secsEl.textContent = seconds < 10 ? `0${seconds}` : seconds;
+    }
+
+    update();
+    setInterval(update, 1000);
+}
+
+/* ==========================================================================
+   6. AUTOMATIC REAL LIVE STATS COUNTER
+   ========================================================================== */
+function initAutomaticRealStats() {
+    const stats = POTC_CONFIG.stats;
+    const grid = document.getElementById('stats-grid');
+    if (!stats || !grid) return;
+
+    grid.innerHTML = '';
+
+    stats.forEach(stat => {
+        const card = document.createElement('div');
+        card.className = 'stat-card';
+
+        card.innerHTML = `
+            <div class="stat-number" id="stat-val-${stat.id}">0${stat.suffix}</div>
+            <div class="stat-label">${stat.label}</div>
+            <div class="stat-platform">${stat.platform}</div>
+        `;
+
+        grid.appendChild(card);
+    });
+
+    let animated = false;
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !animated) {
+                animated = true;
+                animateNumbers();
             }
         });
-    });
-    
-    function fallbackCopy(text) {
-        // Fallback for non-secure contexts (HTTP) or older browsers
-        const textArea = document.createElement('textarea');
-        textArea.value = text;
-        textArea.style.position = 'fixed'; // Avoid scrolling to bottom
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
+    }, { threshold: 0.2 });
+
+    observer.observe(grid);
+
+    function animateNumbers() {
+        const statCards = grid.querySelectorAll('.stat-card');
         
-        try {
-            const successful = document.execCommand('copy');
-            if (successful) {
-                showToast();
-            } else {
-                console.error('Fallback copy failed');
-            }
-        } catch (err) {
-            console.error('Fallback copy exception', err);
-        }
-        
-        document.body.removeChild(textArea);
+        statCards.forEach((card, idx) => {
+            const statData = stats[idx];
+            const numEl = card.querySelector('.stat-number');
+            const target = statData.value;
+            const suffix = statData.suffix || '';
+            const duration = 1200;
+            const stepTime = 25;
+            const steps = duration / stepTime;
+            const increment = target / steps;
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                numEl.textContent = Math.floor(current) + suffix;
+            }, stepTime);
+        });
     }
-    
-    function showToast() {
-        if (!toast) return;
-        
-        // Clear active timer if click is spammed
-        clearTimeout(toastTimeout);
-        
-        toast.classList.add('show');
-        
-        // Hide after 2.5 seconds
-        toastTimeout = setTimeout(() => {
-            toast.classList.remove('show');
-        }, 2500);
+}
+
+/* ==========================================================================
+   7. SCROLL REVEAL & UTILITIES
+   ========================================================================== */
+function initScrollEffects() {
+    const reveals = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {
+        threshold: 0.08,
+        rootMargin: "0px 0px -40px 0px"
+    });
+
+    reveals.forEach(el => revealObserver.observe(el));
+
+    const backToTopBtn = document.getElementById('back-to-top');
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
     }
 }
