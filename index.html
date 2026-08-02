@@ -3,193 +3,281 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Official directory of Part of the Creator (POTC) accounts and servers. Find official POTC links for YouTube, Twitter, Discord, TikTok, and Instagram.">
-    <meta name="keywords" content="POTC, Part of the Creator, POTC official, POTC discord, POTC youtube, POTC twitter, POTC tiktok, POTC instagram">
+    <meta name="description" content="Part of the Creator (POTC) - Official Website. Discover video breakdowns, short clips, and upcoming releases.">
+    <meta name="keywords" content="POTC, Part of the Creator, POTC official, POTC youtube, POTC discord, POTC tiktok, POTC instagram, POTC twitter">
     
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="POTC - Official Links Directory">
-    <meta property="og:description" content="Connect with the official channels of Part of the Creator (POTC). All official accounts and servers in one place.">
-    <meta property="og:image" content=""> <!-- Fallback if they add an image later -->
+    <meta property="og:title" content="Part of the Creator (POTC) — Official Hub">
+    <meta property="og:description" content="Official directory and media hub of Part of the Creator (POTC).">
+    <meta property="og:image" content="POTC.png">
     
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="POTC - Official Links Directory">
-    <meta property="twitter:description" content="Connect with the official channels of Part of the Creator (POTC). All official accounts and servers in one place.">
-
-    <title>POTC - Official Links</title>
+    <title>Part of the Creator (POTC) — Official Hub</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Background Canvas for Interactive Particles -->
-    <canvas id="particles-canvas"></canvas>
-    
-    <!-- Subtle Grid Overlay -->
-    <div class="grid-overlay"></div>
-    
-    <!-- Toast Notification for Copy Action -->
-    <div id="toast" class="toast" role="alert" aria-live="assertive">Link copied to clipboard!</div>
+    <!-- Subtle Ambient Noise Texture & Glow Overlays -->
+    <div class="paper-grain-overlay"></div>
+    <div class="ambient-glow glow-top"></div>
+    <div class="ambient-glow glow-bottom"></div>
 
-    <div class="container">
-        <!-- Profile / Header Section -->
-        <header class="header">
-            <div class="avatar-container animate-fade-in-down">
-                <div class="avatar-glow"></div>
-                <div class="avatar">
-                    <!-- Dynamic avatar: Shows POTC.png if present, otherwise falls back to POTC text -->
-                    <img src="POTC.png" alt="POTC Logo" class="avatar-img" style="display: none;" onload="this.style.display='block'; document.getElementById('avatar-fallback').style.display='none';">
-                    <span id="avatar-fallback" class="avatar-text">POTC</span>
-                </div>
+    <div class="site-wrapper">
+
+        <!-- ================= HERO SECTION ================= -->
+        <header class="hero-section reveal">
+            <div class="hero-avatar-wrapper">
+                <div class="avatar-halo"></div>
+                <img src="POTC.png" alt="Part of the Creator Logo" class="hero-avatar-img" id="hero-avatar">
             </div>
+
+            <h1 class="hero-title">PART OF THE CREATOR</h1>
             
-            <h1 class="title animate-fade-in" id="main-title">
-                <span class="glow-text">PART OF THE CREATOR</span>
-            </h1>
-            <p class="subtitle animate-fade-in-up">Official Accounts & Servers Directory</p>
+            <div class="typewriter-box">
+                <span id="typewriter-text"></span><span class="typewriter-cursor">|</span>
+            </div>
+
+            <p class="hero-tagline" id="hero-tagline">Creation • Analysis • Community</p>
         </header>
 
-        <!-- Social Links Grid -->
-        <main class="links-container">
-            <!-- Discord Link Card -->
-            <div class="link-card animate-slide-up" style="--animation-order: 1;" id="card-discord">
-                <a href="https://discord.gg/BZCwW5WMxf" class="card-anchor" target="_blank" rel="noopener noreferrer">
-                    <div class="card-glow" style="--glow-color: var(--discord-color);"></div>
-                    <div class="card-content">
-                        <div class="icon-wrapper" style="--icon-color: var(--discord-color);">
-                            <!-- Discord SVG Icon -->
-                            <svg class="social-icon" viewBox="0 0 127.14 96.36" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,52.88,6.83,77.19,77.19,0,0,0,49.58,0,105.15,105.15,0,0,0,19.14,8.07C3,32.22-1.46,55.76.51,78.93a105.81,105.81,0,0,0,32,16.15,78.11,78.11,0,0,0,6.77-11A68.56,68.56,0,0,1,28,78.84c.9-.66,1.8-1.34,2.66-2a75.48,75.48,0,0,0,65.83,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-11.36,5.27,78.83,78.83,0,0,0,6.77,11,105.82,105.82,0,0,0,32-16.15C129.66,48.24,124,24.89,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.83,46,53.83,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.07,46,96.07,53,91,65.69,84.69,65.69Z" fill="currentColor"/>
-                            </svg>
+        <!-- ================= FLOATING SOCIAL DOCK ================= -->
+        <nav class="social-dock-wrapper reveal" aria-label="Social Media Links">
+            <div class="social-dock" id="social-dock">
+                <a href="https://discord.gg/BZCwW5WMxf" target="_blank" rel="noopener noreferrer" class="dock-item" data-platform="discord" aria-label="Discord Server">
+                    <span class="dock-tooltip">Discord Server</span>
+                    <svg class="dock-icon" viewBox="0 0 127.14 96.36">
+                        <path d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,52.88,6.83,77.19,77.19,0,0,0,49.58,0,105.15,105.15,0,0,0,19.14,8.07C3,32.22-1.46,55.76.51,78.93a105.81,105.81,0,0,0,32,16.15,78.11,78.11,0,0,0,6.77-11A68.56,68.56,0,0,1,28,78.84c.9-.66,1.8-1.34,2.66-2a75.48,75.48,0,0,0,65.83,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-11.36,5.27,78.83,78.83,0,0,0,6.77,11,105.82,105.82,0,0,0,32-16.15C129.66,48.24,124,24.89,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.83,46,53.83,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.07,46,96.07,53,91,65.69,84.69,65.69Z" fill="currentColor"/>
+                    </svg>
+                </a>
+
+                <a href="https://www.youtube.com/@PartofTheCreator" target="_blank" rel="noopener noreferrer" class="dock-item" data-platform="youtube" aria-label="YouTube Channel">
+                    <span class="dock-tooltip">YouTube Channel</span>
+                    <svg class="dock-icon" viewBox="0 0 24 24">
+                        <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.108C19.524 3.545 12 3.545 12 3.545s-7.525 0-9.387.51A3.003 3.003 0 0 0 .502 6.163C0 8.07 0 12 0 12s0 3.93.502 5.837a3.003 3.003 0 0 0 2.11 2.108c1.862.51 9.387.51 9.387.51s7.524 0 9.387-.51a3.003 3.003 0 0 0 2.11-2.108C24 15.93 24 12 24 12s0-3.93-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="currentColor"/>
+                    </svg>
+                </a>
+
+                <a href="https://x.com/potcnexus" target="_blank" rel="noopener noreferrer" class="dock-item" data-platform="twitter" aria-label="Twitter / X">
+                    <span class="dock-tooltip">Twitter / X</span>
+                    <svg class="dock-icon" viewBox="0 0 24 24">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/>
+                    </svg>
+                </a>
+
+                <a href="https://www.tiktok.com/@partofthecreator" target="_blank" rel="noopener noreferrer" class="dock-item" data-platform="tiktok" aria-label="TikTok">
+                    <span class="dock-tooltip">TikTok</span>
+                    <svg class="dock-icon" viewBox="0 0 24 24">
+                        <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.52-4.06-1.39-.77-.57-1.39-1.35-1.77-2.24-.06.4-.04.82-.04 1.22v6.92c-.09 1.69-.64 3.41-1.84 4.62-1.33 1.39-3.37 2.05-5.27 1.83-2.12-.17-4.13-1.49-4.99-3.48-1-2.24-.46-5.06 1.33-6.72 1.36-1.29 3.32-1.83 5.15-1.5v4.02c-.89-.17-1.87.11-2.5.78-.69.69-.87 1.79-.5 2.71.41.97 1.51 1.59 2.56 1.48 1-.06 1.86-.88 1.95-1.88.04-1.07.02-2.14.02-3.21V0h.03z" fill="currentColor"/>
+                    </svg>
+                </a>
+
+                <a href="https://www.instagram.com/partofthecreator/" target="_blank" rel="noopener noreferrer" class="dock-item" data-platform="instagram" aria-label="Instagram">
+                    <span class="dock-tooltip">Instagram</span>
+                    <svg class="dock-icon" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" fill="currentColor"/>
+                    </svg>
+                </a>
+            </div>
+        </nav>
+
+        <!-- ================= MAIN SPLIT SECTION ================= -->
+        <main class="split-section reveal">
+            
+            <!-- LEFT COLUMN: POLAROID CAROUSEL -->
+            <div class="split-column left-column">
+                <div class="section-header">
+                    <span class="section-label">EXPLORE PLATFORMS</span>
+                    <h2 class="section-title">The POTC</h2>
+                </div>
+
+                <div class="polaroid-wrapper">
+                    <div class="polaroid-card" id="polaroid-card">
+                        <div class="polaroid-photo-frame">
+                            <span class="polaroid-badge" id="polaroid-badge">Discord Community</span>
+                            <img src="polaroid_community.jpg" alt="Polaroid Feature" id="polaroid-image" class="polaroid-img">
                         </div>
-                        <div class="text-wrapper">
-                            <span class="platform-name">Discord Server</span>
-                            <span class="platform-desc">Join our official community chat</span>
+                        <div class="polaroid-caption">
+                            <h3 class="polaroid-title" id="polaroid-title">Community Hub</h3>
+                            <p class="polaroid-desc" id="polaroid-desc">The primary meeting place for our community. Discuss new videos, share creative ideas, and join exclusive events.</p>
+                            
+                            <a href="https://discord.gg/BZCwW5WMxf" id="polaroid-link" target="_blank" rel="noopener noreferrer" class="polaroid-btn">
+                                <span id="polaroid-btn-text">Join Discord</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
                         </div>
                     </div>
-                </a>
-                <button class="copy-btn" aria-label="Copy Discord server link" data-link="https://discord.gg/BZCwW5WMxf">
-                    <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                </button>
+
+                    <div class="polaroid-nav">
+                        <button id="polaroid-prev" class="nav-btn" aria-label="Previous Slide">&#8592;</button>
+                        <div class="polaroid-dots" id="polaroid-dots">
+                            <!-- 5 Dots -->
+                        </div>
+                        <button id="polaroid-next" class="nav-btn" aria-label="Next Slide">&#8594;</button>
+                    </div>
+                </div>
             </div>
 
-            <!-- YouTube Link Card -->
-            <div class="link-card animate-slide-up" style="--animation-order: 2;" id="card-youtube">
-                <a href="https://www.youtube.com/@PartofTheCreator" class="card-anchor" target="_blank" rel="noopener noreferrer">
-                    <div class="card-glow" style="--glow-color: var(--youtube-color);"></div>
-                    <div class="card-content">
-                        <div class="icon-wrapper" style="--icon-color: var(--youtube-color);">
-                            <!-- YouTube SVG Icon -->
-                            <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.108C19.524 3.545 12 3.545 12 3.545s-7.525 0-9.387.51A3.003 3.003 0 0 0 .502 6.163C0 8.07 0 12 0 12s0 3.93.502 5.837a3.003 3.003 0 0 0 2.11 2.108c1.862.51 9.387.51 9.387.51s7.524 0 9.387-.51a3.003 3.003 0 0 0 2.11-2.108C24 15.93 24 12 24 12s0-3.93-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="currentColor"/>
-                            </svg>
-                        </div>
-                        <div class="text-wrapper">
-                            <span class="platform-name">YouTube Channel</span>
-                            <span class="platform-desc">Watch official videos & updates</span>
+            <!-- RIGHT COLUMN: YOUTUBE PLAYER -->
+            <div class="split-column right-column">
+                <div class="section-header">
+                    <span class="section-label">VIDEO CONTENT</span>
+                    <h2 class="section-title">On YouTube</h2>
+                </div>
+
+                <div class="yt-cinema-card">
+                    <div class="yt-tabs">
+                        <button class="yt-tab-btn active" id="tab-latest" data-type="latest">
+                            <svg class="tab-icon" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                            <span>Latest Video</span>
+                        </button>
+                    </div>
+
+                    <!-- Smart YouTube Player Container -->
+                    <div class="yt-player-container" id="yt-player-container">
+                        <!-- Loaded dynamically in script.js -->
+                    </div>
+
+                    <!-- Exact Title & Description -->
+                    <div class="yt-card-info">
+                        <div class="yt-meta">
+                            <h3 class="yt-video-title" id="yt-video-title">Nexus Season 1 Explained</h3>
+                            <p class="yt-video-desc" id="yt-video-desc">In this video, we dive deep into a fractured world of outlawed magic, divine politics, and cosmic anomalies exactly one hundred years after the calendar was rewritten by a god's assassination. From Severian’s desperate search across parallel worlds for his missing son, to the notorious immortal witch Selquessa, and the orphaned outcast Frederik surviving a war-torn kingdom, we break down every essential character, faction, and lore secret from the first season.</p>
                         </div>
                     </div>
-                </a>
-                <button class="copy-btn" aria-label="Copy YouTube channel link" data-link="https://www.youtube.com/@PartofTheCreator">
-                    <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                </button>
+                </div>
             </div>
 
-            <!-- Twitter Link Card -->
-            <div class="link-card animate-slide-up" style="--animation-order: 3;" id="card-twitter">
-                <a href="https://x.com/potcnexus" class="card-anchor" target="_blank" rel="noopener noreferrer">
-                    <div class="card-glow" style="--glow-color: var(--twitter-color);"></div>
-                    <div class="card-content">
-                        <div class="icon-wrapper" style="--icon-color: var(--twitter-color);">
-                            <!-- Twitter / X SVG Icon -->
-                            <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/>
-                            </svg>
-                        </div>
-                        <div class="text-wrapper">
-                            <span class="platform-name">Twitter / X</span>
-                            <span class="platform-desc">Follow for news and announcements</span>
-                        </div>
-                    </div>
-                </a>
-                <button class="copy-btn" aria-label="Copy Twitter link" data-link="https://x.com/potcnexus">
-                    <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                </button>
-            </div>
-
-            <!-- TikTok Link Card -->
-            <div class="link-card animate-slide-up" style="--animation-order: 4;" id="card-tiktok">
-                <a href="https://www.tiktok.com/@partofthecreator" class="card-anchor" target="_blank" rel="noopener noreferrer">
-                    <div class="card-glow" style="--glow-color: var(--tiktok-color-cyan);"></div>
-                    <div class="card-content">
-                        <div class="icon-wrapper" style="--icon-color: var(--tiktok-color-magenta);">
-                            <!-- TikTok SVG Icon -->
-                            <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.52-4.06-1.39-.77-.57-1.39-1.35-1.77-2.24-.06.4-.04.82-.04 1.22v6.92c-.09 1.69-.64 3.41-1.84 4.62-1.33 1.39-3.37 2.05-5.27 1.83-2.12-.17-4.13-1.49-4.99-3.48-1-2.24-.46-5.06 1.33-6.72 1.36-1.29 3.32-1.83 5.15-1.5v4.02c-.89-.17-1.87.11-2.5.78-.69.69-.87 1.79-.5 2.71.41.97 1.51 1.59 2.56 1.48 1-.06 1.86-.88 1.95-1.88.04-1.07.02-2.14.02-3.21V0h.03z" fill="currentColor"/>
-                            </svg>
-                        </div>
-                        <div class="text-wrapper">
-                            <span class="platform-name">TikTok</span>
-                            <span class="platform-desc">Watch quick edits & short videos</span>
-                        </div>
-                    </div>
-                </a>
-                <button class="copy-btn" aria-label="Copy TikTok link" data-link="https://www.tiktok.com/@partofthecreator">
-                    <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Instagram Link Card -->
-            <div class="link-card animate-slide-up" style="--animation-order: 5;" id="card-instagram">
-                <a href="https://www.instagram.com/partofthecreator/" class="card-anchor" target="_blank" rel="noopener noreferrer">
-                    <div class="card-glow" style="--glow-color: var(--instagram-color);"></div>
-                    <div class="card-content">
-                        <div class="icon-wrapper" style="--icon-color: var(--instagram-color);">
-                            <!-- Instagram SVG Icon -->
-                            <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" fill="currentColor"/>
-                            </svg>
-                        </div>
-                        <div class="text-wrapper">
-                            <span class="platform-name">Instagram</span>
-                            <span class="platform-desc">Follow for daily pictures and stories</span>
-                        </div>
-                    </div>
-                </a>
-                <button class="copy-btn" aria-label="Copy Instagram link" data-link="https://www.instagram.com/partofthecreator/">
-                    <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                </button>
-            </div>
         </main>
 
-        <!-- Footer Section -->
-        <footer class="footer animate-fade-in">
-            <p>&copy; 2026 Part of the Creator (POTC). All rights reserved.</p>
+        <!-- ================= LOWER MEDIA SECTION ================= -->
+        <section class="lower-media-section reveal">
+            <div class="section-header text-center">
+                <span class="section-label">SHORT FORMATS & UPCOMING RELEASES</span>
+                <h2 class="section-title">Latest Shorts & Upcoming Film</h2>
+            </div>
+
+            <div class="media-grid">
+                
+                <!-- TIKTOK VIDEO EMBED CARD -->
+                <div class="vertical-media-card tiktok-card">
+                    <div class="card-badge" id="tiktok-badge">TikTok Short</div>
+                    <div class="vertical-media-preview">
+                        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@partofthecreator" data-unique-id="partofthecreator" data-embed-type="creator" style="width:100%; margin:0;">
+                            <section><a target="_blank" href="https://www.tiktok.com/@partofthecreator">@partofthecreator</a></section>
+                        </blockquote>
+                        <script async src="https://www.tiktok.com/embed.js"></script>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title title-with-icon">
+                            <svg class="title-inline-icon" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.52-4.06-1.39-.77-.57-1.39-1.35-1.77-2.24-.06.4-.04.82-.04 1.22v6.92c-.09 1.69-.64 3.41-1.84 4.62-1.33 1.39-3.37 2.05-5.27 1.83-2.12-.17-4.13-1.49-4.99-3.48-1-2.24-.46-5.06 1.33-6.72 1.36-1.29 3.32-1.83 5.15-1.5v4.02c-.89-.17-1.87.11-2.5.78-.69.69-.87 1.79-.5 2.71.41.97 1.51 1.59 2.56 1.48 1-.06 1.86-.88 1.95-1.88.04-1.07.02-2.14.02-3.21V0h.03z" fill="currentColor"/></svg>
+                            <span>TikTok</span>
+                        </h3>
+                        <p class="card-desc" id="tiktok-desc">Automated TikTok short clips and video edits from @partofthecreator.</p>
+                        <a href="https://www.tiktok.com/@partofthecreator" id="tiktok-link" target="_blank" rel="noopener noreferrer" class="card-action-btn">
+                            Watch on TikTok
+                        </a>
+                    </div>
+                </div>
+
+                <!-- INSTAGRAM PROFILE CARD -->
+                <div class="vertical-media-card ig-card">
+                    <div class="card-badge" id="ig-badge">Instagram Reel</div>
+                    <div class="vertical-media-preview">
+                        <iframe src="https://www.instagram.com/partofthecreator/embed" class="social-embed-iframe" title="Instagram Profile" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title title-with-icon">
+                            <svg class="title-inline-icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" fill="currentColor"/></svg>
+                            <span>Instagram</span>
+                        </h3>
+                        <p class="card-desc" id="ig-desc">Behind the scenes and aesthetic short reels on Instagram.</p>
+                        <a href="https://www.instagram.com/partofthecreator/" id="ig-link" target="_blank" rel="noopener noreferrer" class="card-action-btn">
+                            Watch on Instagram
+                        </a>
+                    </div>
+                </div>
+
+                <!-- UPCOMING VIDEO CARD -->
+                <div class="vertical-media-card upcoming-card-styled">
+                    <div class="card-badge" id="teaser-badge">UPCOMING VIDEO</div>
+                    <div class="teaser-thumb-box">
+                        <img src="upcoming.png" alt="Upcoming Film - The Pale Thorn Circle & The Incorlands" id="teaser-thumb" class="teaser-thumb-img">
+                        <div class="teaser-thumb-shadow"></div>
+                    </div>
+
+                    <div class="card-content">
+                        <h3 class="card-title" id="teaser-title">The Pale Thorn Circle & The Incorlands</h3>
+                        <p class="card-desc" id="teaser-desc">A comprehensive breakdown of the history, origins, and secrets of Valétoiale’s most formidable coven — The Pale Thorn Circle — and the sovereign sanctuary of The Incorlands.</p>
+                        
+                        <div class="release-datetime-text" id="release-datetime-text">
+                            Release Date: August 7, 2026 at 10:00 AM CEST
+                        </div>
+
+                        <div class="countdown-container">
+                            <div class="countdown-block">
+                                <span class="countdown-val" id="cd-days">00</span>
+                                <span class="countdown-label">DAYS</span>
+                            </div>
+                            <span class="countdown-sep">:</span>
+                            <div class="countdown-block">
+                                <span class="countdown-val" id="cd-hours">00</span>
+                                <span class="countdown-label">HOURS</span>
+                            </div>
+                            <span class="countdown-sep">:</span>
+                            <div class="countdown-block">
+                                <span class="countdown-val" id="cd-minutes">00</span>
+                                <span class="countdown-label">MINS</span>
+                            </div>
+                            <span class="countdown-sep">:</span>
+                            <div class="countdown-block">
+                                <span class="countdown-val" id="cd-seconds">00</span>
+                                <span class="countdown-label">SECS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= LIVE STATISTICS SECTION ================= -->
+        <section class="stats-section reveal">
+            <div class="section-header text-center">
+                <span class="section-label">COMMUNITY REACH & STATS</span>
+                <h2 class="section-title">Live Statistics</h2>
+            </div>
+
+            <div class="stats-grid" id="stats-grid">
+                <!-- Stat Cards -->
+            </div>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="footer-section reveal">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="POTC.png" alt="POTC Monogram" class="footer-logo">
+                    <span class="footer-title">PART OF THE CREATOR</span>
+                </div>
+                
+                <p class="copyright">&copy; 2026 Part of the Creator (POTC). All rights reserved.</p>
+
+                <button id="back-to-top" class="back-to-top-btn" aria-label="Back to Top">
+                    <svg viewBox="0 0 24 24" class="top-arrow"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Back to Top</span>
+                </button>
+            </div>
         </footer>
+
     </div>
 
-    <!-- App Script -->
+    <!-- Script imports -->
+    <script src="config.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
