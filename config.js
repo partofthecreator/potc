@@ -19,7 +19,7 @@ const POTC_CONFIG = {
     // --- SOCIAL MEDIA LINKS ---
     socials: {
         discord: {
-            url: "https://discord.gg/BZCwW5WMxf",
+            url: "https://discord.gg/m7pW24cj5t",
             label: "Discord Server",
             tooltip: "Join our official Discord community"
         },
@@ -53,7 +53,7 @@ const POTC_CONFIG = {
             title: "Community Hub",
             description: "The primary meeting place for our community. Discuss new videos, share creative ideas, and join exclusive events.",
             image: "polaroid_community.jpg",
-            link: "https://discord.gg/BZCwW5WMxf",
+            link: "https://discord.gg/m7pW24cj5t",
             buttonText: "Join Discord"
         },
         {
