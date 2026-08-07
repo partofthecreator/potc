@@ -188,37 +188,67 @@ function initPolaroidCarousel() {
    ========================================================================== */
 function initYouTubeCinema() {
     const ytSection = POTC_CONFIG.youtubeSection;
-    if (!ytSection || !ytSection.latestVideo) return;
+    if (!ytSection) return;
 
     const container = document.getElementById('yt-player-container');
     const titleEl = document.getElementById('yt-video-title');
     const descEl = document.getElementById('yt-video-desc');
+    const tabLatest = document.getElementById('tab-latest');
+    const tabPopular = document.getElementById('tab-popular');
 
-    const video = ytSection.latestVideo;
-    if (titleEl) titleEl.textContent = video.title;
-    if (descEl) descEl.textContent = video.description;
+    function renderVideo(video) {
+        if (!video || !container) return;
 
-    if (!container) return;
+        if (titleEl) titleEl.textContent = video.title || '';
+        if (descEl) descEl.textContent = video.description || '';
 
-    // Check if running under local file:// protocol or hosted http(s)://
-    const isFileProtocol = window.location.protocol === 'file:';
+        const isFileProtocol = window.location.protocol === 'file:';
 
-    if (isFileProtocol) {
-        // Render High-res Video Poster with Play Button (Zero Error 153 on local disk)
-        container.innerHTML = `
-            <a href="${video.url}" target="_blank" rel="noopener noreferrer" class="yt-poster-wrapper" title="Watch on YouTube">
-                <img src="https://img.youtube.com/vi/${video.id}/maxresdefault.jpg" alt="${video.title}" class="yt-poster-img">
-                <div class="yt-play-button">
-                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-                </div>
-            </a>
-        `;
-    } else {
-        // Native YouTube iframe embed on production (GitHub Pages)
-        container.innerHTML = `
-            <iframe id="yt-iframe" src="${video.embedUrl}" title="${video.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        `;
+        if (video.embedUrl && !isFileProtocol) {
+            container.innerHTML = `
+                <iframe id="yt-iframe" src="${video.embedUrl}" title="${video.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            `;
+        } else {
+            let imgSrc = video.image;
+            if (!imgSrc && video.id) {
+                imgSrc = `https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`;
+            }
+            if (!imgSrc) {
+                imgSrc = 'youtube2.png';
+            }
+            const targetUrl = video.url || 'https://www.youtube.com/@PartofTheCreator';
+
+            container.innerHTML = `
+                <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="yt-poster-wrapper" title="Watch on YouTube">
+                    <img src="${imgSrc}" alt="${video.title}" class="yt-poster-img">
+                    <div class="yt-play-button">
+                        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                    </div>
+                </a>
+            `;
+        }
     }
+
+    if (tabLatest) {
+        tabLatest.addEventListener('click', () => {
+            if (tabLatest.classList.contains('active')) return;
+            tabLatest.classList.add('active');
+            if (tabPopular) tabPopular.classList.remove('active');
+            renderVideo(ytSection.latestVideo);
+        });
+    }
+
+    if (tabPopular) {
+        tabPopular.addEventListener('click', () => {
+            if (tabPopular.classList.contains('active')) return;
+            tabPopular.classList.add('active');
+            if (tabLatest) tabLatest.classList.remove('active');
+            renderVideo(ytSection.mostPopular);
+        });
+    }
+
+    // Default: render Latest Video
+    renderVideo(ytSection.latestVideo || ytSection.mostPopular);
 }
 
 /* ==========================================================================

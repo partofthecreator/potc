@@ -97,9 +97,18 @@ const POTC_CONFIG = {
     // --- YOUTUBE VIDEO DATA ---
     youtubeSection: {
         latestVideo: {
+            id: "APNLse-zmdQ",
+            url: "https://youtu.be/APNLse-zmdQ?si=IyDPewt1vQU4YiRV",
+            embedUrl: "https://www.youtube.com/embed/APNLse-zmdQ",
+            image: "youtube2.png",
+            title: "The Pale Thorn Circle and The Incorlands",
+            description: "A comprehensive breakdown of the history, origins, and secrets of Valétoiale’s most formidable coven — The Pale Thorn Circle — and the sovereign sanctuary of The Incorlands."
+        },
+        mostPopular: {
             id: "mpzF8QAjudM",
             url: "https://youtu.be/mpzF8QAjudM",
             embedUrl: "https://www.youtube.com/embed/mpzF8QAjudM",
+            image: "youtube.png",
             title: "Nexus Season 1 Explained",
             description: "In this video, we dive deep into a fractured world of outlawed magic, divine politics, and cosmic anomalies exactly one hundred years after the calendar was rewritten by a god's assassination. From Severian’s desperate search across parallel worlds for his missing son, to the notorious immortal witch Selquessa, and the orphaned outcast Frederik surviving a war-torn kingdom, we break down every essential character, faction, and lore secret from the first season."
         }
@@ -121,11 +130,11 @@ const POTC_CONFIG = {
         },
         nextVideoTeaser: {
             badge: "UPCOMING VIDEO",
-            title: "The Pale Thorn Circle & The Incorlands",
-            description: "A comprehensive breakdown of the history, origins, and secrets of Valétoiale’s most formidable coven — The Pale Thorn Circle — and the sovereign sanctuary of The Incorlands.",
+            title: "The Part of The Creator theory",
+            description: "An in-depth breakdown exploring the core concept of Part of the Creator (POTC) — explaining what it truly is, its fundamental philosophy, and the governing laws of physics that define its universe.",
             thumbnail: "upcoming.png",
-            releaseText: "Release Date: August 7, 2026 at 10:00 AM CEST",
-            launchDate: "2026-08-07T10:00:00+02:00"
+            releaseText: "Release Date: August 14, 2026 at 10:00 AM CEST",
+            launchDate: "2026-08-14T10:00:00+02:00"
         }
     },
 
@@ -135,7 +144,7 @@ const POTC_CONFIG = {
             id: "yt-subs",
             platform: "YouTube",
             icon: "youtube",
-            value: 100,
+            value: 130,
             suffix: "+",
             label: "Subscribers"
         },
@@ -143,7 +152,7 @@ const POTC_CONFIG = {
             id: "tiktok-followers",
             platform: "TikTok",
             icon: "tiktok",
-            value: 30,
+            value: 40,
             suffix: "+",
             label: "Followers"
         },
@@ -159,7 +168,7 @@ const POTC_CONFIG = {
             id: "twitter-followers",
             platform: "Twitter / X",
             icon: "twitter",
-            value: 2,
+            value: 3,
             suffix: "+",
             label: "Followers"
         }
